@@ -7,9 +7,6 @@ from launch_ros.actions import Node
 def generate_launch_description():
     """
     Launch file to convert Livox MID360 PointCloud2 to LaserScan for DR-SPAAM person detection.
-
-    Input:  /livox/lidar (sensor_msgs/PointCloud2)
-    Output: /scan (sensor_msgs/LaserScan)
     """
 
     return LaunchDescription([
@@ -18,7 +15,7 @@ def generate_launch_description():
             executable='pointcloud_to_laserscan_node',
             name='pointcloud_to_laserscan',
             remappings=[
-                ('cloud_in', '/livox/lidar'),  # Input: Livox point cloud
+                ('cloud_in', '/livox/lidar/pointcloud'),  # Input: Livox point cloud
                 ('scan', '/scan')               # Output: LaserScan for DR-SPAAM
             ],
             parameters=[{
